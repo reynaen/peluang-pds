@@ -1,0 +1,14 @@
+body { max-width: 860px; margin: auto; padding: 16px; background: #fff0f6; color: #4a0d2a; font-family: system-ui, sans-serif; line-height: 1.5; }
+h1 { color: #d6336c; }
+h2 { font-size: 1.2rem; margin-top: 0; }
+.kotak { background: #fff; border: 2px solid #f7a8c4; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+label { display: block; font-size: .9rem; }
+input, select { font: inherit; padding: 8px; border: 1px solid #f7a8c4; border-radius: 6px; margin-bottom: 10px; max-width: 100%; }
+.baris { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+button { font: inherit; font-weight: 600; background: #d6336c; color: #fff; border: 0; border-radius: 6px; padding: 9px 18px; cursor: pointer; }
+button:disabled { opacity: .5; }
+#pesan { color: #b00020; font-weight: 600; margin-bottom: 0; }
+.grafik { height: 320px; position: relative; margin-bottom: 10px; }
+.math { overflow-x: auto; overflow-y: hidden; }
+#langkah li { margin-bottom: 8px; }
+.teks { white-space: pre-wrap; }

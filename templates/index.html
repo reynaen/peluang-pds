@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Peluang</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Lab Peluang</h1>
+
+  <div class="kotak">
+    <label for="dist">Pilih distribusi</label>
+    <select id="dist">
+      {% for diskrit, judul in [(true, "Diskrit"), (false, "Kontinu")] %}
+      <optgroup label="{{ judul }}">
+        {% for kode, d in dist.items() if d[1] == diskrit %}
+        <option value="{{ kode }}">{{ d[0] }}</option>
+        {% endfor %}
+      </optgroup>
+      {% endfor %}
+    </select>
+    <form id="form" novalidate>
+      <div id="params" class="baris"></div>
+      <div class="baris">
+        <div><label for="jenis">Yang dicari</label><select id="jenis"></select></div>
+        <div><label for="a">a</label><input id="a" type="number" step="any"></div>
+        <div id="kotak-b"><label for="b">b</label><input id="b" type="number" step="any"></div>
+      </div>
+      <button>Hitung</button>
+    </form>
+    <p id="pesan" role="alert"></p>
+  </div>
+
+  <div id="hasil" hidden>
+    <div class="kotak">
+      <h2 id="jawab"></h2>
+      <div class="grafik"><canvas id="grafik"></canvas></div>
+      <button type="button" id="jalan">Jalankan simulasi</button>
+      <p id="stat"></p>
+    </div>
+    <div class="kotak"><h2>Rumus</h2><div id="rumus" class="math"></div></div>
+    <div class="kotak"><h2>Langkah penyelesaian</h2><ol id="langkah"></ol></div>
+    <div class="kotak">
+      <h2>Rangkuman dan studi kasus (AI)</h2>
+      <label for="tema">Tema</label><input id="tema" placeholder="mis. jaringan kampus">
+      <button type="button" id="tombol-ai">Buat</button>
+      <div id="ai" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>const DIST = {{ dist|tojson }};</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
